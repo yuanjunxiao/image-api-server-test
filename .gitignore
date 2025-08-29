@@ -1,0 +1,32 @@
+# 二进制文件
+/bin
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+app
+
+# 测试文件
+*.test
+*.out
+
+# 依赖目录
+/vendor/
+
+# IDE文件
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 日志文件
+*.log
+
+# 数据库文件
+*.db
+*.db-journal
+
+# 环境变量文件
+.env
+.env.local
