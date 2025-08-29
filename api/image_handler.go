@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 	
-	"github.com/yourusername/image-api-server/models"
+	"github.com/enochyuan/image-api-server/models"
 )
 
 // ImageHandler 处理图片相关的API请求

@@ -5,10 +5,10 @@ import (
 	"log"
 	"net/http"
 	
-	"github.com/yourusername/image-api-server/api"
-	"github.com/yourusername/image-api-server/config"
-	"github.com/yourusername/image-api-server/db"
-	"github.com/yourusername/image-api-server/models"
+	"github.com/enochyuan/image-api-server/api"
+	"github.com/enochyuan/image-api-server/config"
+	"github.com/enochyuan/image-api-server/db"
+	"github.com/enochyuan/image-api-server/models"
 )
 
 func main() {
