@@ -1,39 +1,40 @@
 package main
 
 import (
-	"fmt"
+	"encoding/json"
 	"log"
 	"net/http"
-	
-	"github.com/enochyuan/image-api-server/api"
-	"github.com/enochyuan/image-api-server/config"
-	"github.com/enochyuan/image-api-server/db"
-	"github.com/enochyuan/image-api-server/models"
 )
 
+var storedData = "default"
+
+func getData(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{"value": storedData})
+}
+
+func postData(w http.ResponseWriter, r *http.Request) {
+	var input struct{ Value string }
+	if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
+		http.Error(w, "Invalid request body", http.StatusBadRequest)
+		return
+	}
+	storedData = input.Value
+	json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
+}
+
 func main() {
-	// 加载配置
-	cfg := config.LoadConfig()
-	
-	// 初始化数据库
-	db.InitDB()
-	defer db.CloseDB()
-	
-	// 创建服务和处理器
-	imageService := models.NewImageService()
-	imageHandler := api.NewImageHandler(imageService)
-	
-	// 设置路由
-	http.HandleFunc("/api/images", imageHandler.HandleImages)
-	http.HandleFunc("/api/images/", imageHandler.HandleImageByID)
-	
-	// 添加健康检查端点
-	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		fmt.Fprint(w, "OK")
+	http.HandleFunc("/data", func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case "GET":
+			getData(w, r)
+		case "POST":
+			postData(w, r)
+		default:
+			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		}
 	})
-	
-	// 启动服务器
-	fmt.Printf("Server starting on port %s...\n", cfg.Port)
-	log.Fatal(http.ListenAndServe(":"+cfg.Port, nil))
+
+	log.Println("Server started on :8080")
+	log.Fatal(http.ListenAndServe(":8080", nil))
 }
